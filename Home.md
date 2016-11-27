@@ -22,7 +22,11 @@ Welcome to the MinGW32-Clang-Qt5-GNUstepBase-libObjc2 wiki!
 
 PS：为什么要在Qt中用GNUstepBase（Foundation那堆东西）？
 首先，C++缺乏运行时自省能力，虽然Qt用moc做了大量工作不过还是没有运行时自省能力。
+
 其次：看重Cocoa/GNUstep的通知机制，这个机制可以大幅简化有些蹩脚的程序、程序间消息传递开发。（虽然还没测试过是否真的好用……）
+
 再次：ObjC结合libdispatch可以进一步简化多线程开发，虽然libdispatch在windows下并不算特别完善，但总还是一种选择。受不了pthread的时候可以弄来用用。
+
 PS2：clang的编译选项用的-ObjC++，QT都是C++的，ObjC和Qt没法直接混合。ObjC和C++之间只要遵循接口调用，在语言上做到井水不犯河水即可相安无事。不要妄图用C++类去继承ObjC的类，也不要妄图做给C++添加delegate这种事儿，官方早就说了——不行！
+
 PS3：在异常方面C++的C++的管，ObjC的ObjC管，仍然要井水不犯河水——ObjC一般情况下并不了解C++的异常，其实也不需要……毕竟是两个体系。
